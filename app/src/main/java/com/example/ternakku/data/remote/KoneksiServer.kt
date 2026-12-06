@@ -11,10 +11,16 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
+import com.example.ternakku.data.repository.AuthRepository
+import com.example.ternakku.data.repository.HewanRepository
+import com.example.ternakku.data.repository.JaringanAuthRepository
+import com.example.ternakku.data.repository.JaringanHewanRepository
 
 interface ContainerApp {
     val tokenManager: TokenManager
     val apiService: ApiService
+    val authRepository: AuthRepository
+    val hewanRepository: HewanRepository
 }
 
 class DefaultContainerApp(override val tokenManager: TokenManager) : ContainerApp {
@@ -56,6 +62,14 @@ class DefaultContainerApp(override val tokenManager: TokenManager) : ContainerAp
 
     override val apiService: ApiService by lazy {
         retrofit.create(ApiService::class.java)
+    }
+
+    override val authRepository: AuthRepository by lazy {
+        JaringanAuthRepository(apiService, tokenManager)
+    }
+
+    override val hewanRepository: HewanRepository by lazy {
+        JaringanHewanRepository(apiService)
     }
 }
 
