@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <!-- Langit -->
+    <path android:fillColor="#EFDCC9" android:pathData="M0,0h240v240h-240z"/>
+    <!-- Matahari -->
+    <path android:fillColor="#F4C97A" android:pathData="M212,50a22,22 0 1,1 -44,0a22,22 0 1,1 44,0z"/>
+    <!-- Bukit -->
+    <path android:fillColor="#B5C7A5" android:pathData="M0,150Q60,110 120,150T240,150V240H0z"/>
+    <!-- Rumput -->
+    <path android:fillColor="#7D9A6A" android:pathData="M0,190Q120,170 240,190V240H0z"/>
+    <!-- Atap kandang -->
+    <path android:fillColor="#3E2723" android:pathData="M48,110L115,56L182,110z"/>
+    <!-- Badan kandang -->
+    <path android:fillColor="#6D4C41" android:pathData="M60,108h110v82h-110z"/>
+    <!-- Pintu -->
+    <path android:fillColor="#FAF6F1" android:pathData="M100,130h30v60h-30z"/>
+    <!-- Jendela -->
+    <path android:fillColor="#FAF6F1" android:pathData="M72,122h18v18h-18z"/>
+    <!-- Tiang pagar -->
+    <path android:fillColor="#D7B99E" android:pathData="M148,160h4v36h-4z M170,160h4v36h-4z M192,160h4v36h-4z M216,160h4v36h-4z"/>
+    <!-- Palang pagar -->
+    <path android:fillColor="#D7B99E" android:pathData="M142,172h84v4h-84z M142,184h84v4h-84z"/>
+</vector>

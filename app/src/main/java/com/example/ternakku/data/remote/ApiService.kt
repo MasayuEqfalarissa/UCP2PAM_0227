@@ -2,8 +2,8 @@ package com.example.ternakku.data.remote
 
 
 import com.example.ternakku.data.model.Hewan
-import com.example.ternakku.data.model.LoginData
 import com.example.ternakku.data.model.LoginRequest
+import com.example.ternakku.data.model.LoginResponse
 import com.example.ternakku.data.model.RegisterRequest
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
@@ -18,8 +18,8 @@ import retrofit2.http.Path
 // Pembungkus semua respons server: success, message, dan data
 @Serializable
 data class ApiResponse<T>(
-    val success: Boolean,
-    val message: String,
+    val success: Boolean = true,
+    val message: String = "",
     val data: T? = null
 )
 
@@ -32,7 +32,7 @@ interface ApiService {
 
     // Login, hasilnya berisi token
     @POST("auth/login")
-    suspend fun login(@Body body: LoginRequest): Response<ApiResponse<LoginData>>
+    suspend fun login(@Body body: LoginRequest): Response<LoginResponse>
 
     // Ambil semua data hewan
     @GET("hewan")

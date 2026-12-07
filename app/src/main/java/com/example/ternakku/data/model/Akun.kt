@@ -9,6 +9,7 @@ data class RegisterRequest(
     val password: String
 )
 
+
 // Data yang dikirim saat login
 @Serializable
 data class LoginRequest(
@@ -20,4 +21,10 @@ data class LoginRequest(
 @Serializable
 data class LoginData(
     val token: String
+)
+
+@Serializable
+data class LoginResponse(
+    val message: String = "",
+    val token: String? = null
 )

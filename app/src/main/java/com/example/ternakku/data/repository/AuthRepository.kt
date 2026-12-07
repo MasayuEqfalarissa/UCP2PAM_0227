@@ -3,6 +3,7 @@ package com.example.ternakku.data.repository
 import com.example.ternakku.data.local.TokenManager
 import com.example.ternakku.data.model.LoginData
 import com.example.ternakku.data.model.LoginRequest
+import com.example.ternakku.data.model.LoginResponse
 import com.example.ternakku.data.model.RegisterRequest
 import com.example.ternakku.data.remote.ApiResponse
 import com.example.ternakku.data.remote.ApiService
@@ -12,7 +13,7 @@ import retrofit2.Response
 // Daftar fungsi autentikasi yang bisa dipanggil ViewModel
 interface AuthRepository {
     suspend fun register(body: RegisterRequest): Response<ApiResponse<JsonElement>>
-    suspend fun login(body: LoginRequest): Response<ApiResponse<LoginData>>
+    suspend fun login(body: LoginRequest): Response<LoginResponse>
     suspend fun logout()
 }
 
@@ -25,10 +26,9 @@ class JaringanAuthRepository(
     override suspend fun register(body: RegisterRequest): Response<ApiResponse<JsonElement>> =
         apiService.register(body)
 
-    override suspend fun login(body: LoginRequest): Response<ApiResponse<LoginData>> {
+    override suspend fun login(body: LoginRequest): Response<LoginResponse> {
         val response = apiService.login(body)
-        // Jika login berhasil, token disimpan untuk request berikutnya
-        response.body()?.data?.token?.let { token -> tokenManager.simpanToken(token) }
+        response.body()?.token?.let { tokenManager.simpanToken(it) }
         return response
     }
 
